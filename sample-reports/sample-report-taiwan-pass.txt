@@ -1,3 +1,33 @@
-{"price":"59466.80","symbol":"BTCUSDT","time":1795892190812}
+=== VPS AUDIT 2026-12-03T04:36:33Z ===
+-- System --
+Linux c1vsep2rip.bytevirt.com 6.1.0-54-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.190-1 (2026-10-16) x86_64 GNU/Linux
+NAME="Debian GNU/Linux"
+VERSION="12 (bookworm)"
+CPU:1 MEM:973MB Disk:9.9G
+BBR: bbr
+-- Egress identity --
 ip=69.8.139.195
+colo=TPE
 loc=TW
+{
+  "ip": "69.8.139.195",
+  "city": "Taipei",
+  "region": "Taiwan",
+  "country": "TW",
+  "loc": "25.0531,121.5264",
+  "org": "AS212336 ByteVirt LLC",
+  "timezone": "Asia/Taipei",
+  "readme": "https://ipinfo.io/missingauth"
+}
+-- Binance Futures (451 = region blocked) --
+fapi ping HTTP 200
+fapi BTC price HTTP 200 : {"price":"58988.20","symbol":"BTCUSDT","time":1796272586650}
+-- AI reachability --
+https://api.openai.com/v1/models -> HTTP 401
+https://generativelanguage.googleapis.com/v1beta/models -> HTTP 403
+https://api.anthropic.com/v1/messages -> HTTP 405
+https://gemini.google.com -> HTTP 200
+-- Verdict hints --
+BINANCE: OK (real price returned)
+GEO: loc=TW
+=== END ===
