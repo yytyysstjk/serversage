@@ -1,0 +1,36 @@
+=== VPS AUDIT 2026-11-28T18:56:22Z ===
+-- System --
+Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov  6 01:23:31 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+NAME="Ubuntu"
+VERSION="24.04.5 LTS (Noble Numbat)"
+CPU:4 MEM:7934MB Disk:7.5G
+BBR: cubic
+-- Egress identity --
+ip=2606:54c1:1:6f::264:d4
+colo=ORD
+loc=US
+{
+  "ip": "87.81.236.84",
+  "city": "New York City",
+  "region": "New York",
+  "country": "US",
+  "loc": "40.7143,-74.0060",
+  "org": "AS394192 Fastly, Inc.",
+  "postal": "10004",
+  "timezone": "America/New_York",
+  "readme": "https://ipinfo.io/missingauth"
+}
+-- Binance Futures (451 = region blocked) --
+fapi ping HTTP 451
+fapi BTC price HTTP 451 : {
+  "code": 0,
+  "msg": "Service unavailable from a restricted location according to 'b. Eligibility' in https://www.bin
+-- AI reachability --
+https://api.openai.com/v1/models -> HTTP 401
+https://generativelanguage.googleapis.com/v1beta/models -> HTTP 403
+https://api.anthropic.com/v1/messages -> HTTP 405
+https://gemini.google.com -> HTTP 000
+-- Verdict hints --
+BINANCE: BLOCKED/FAIL (no real price - likely 451)
+GEO: loc=US
+=== END ===
